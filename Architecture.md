@@ -4,18 +4,19 @@
             +                         +
             |                         |
      +------+---------+        +------+-------+
-     |                |        | master       |
+     |                |        |  master      |
 +----+-+      +-------+--+     | data-updates |
-| data |      | gh pages |     | production   |
+| data |      | gh pages |     |  production  |
 +------+      +----------+     +--------------+
-.             .
-├── ntust.gz  ├── app.css
-└── ntu.gz    ├── app.js
-              ├── data
-              ├── font
-              ├── images
-              ├── index.html
-              └── vendor.js
+.             .                .
+├── ntust.gz  ├── app.css      ├── README.md
+└── ntu.gz    ├── app.js       ├── app
+              ├── data         ├── bin
+              ├── font         ├── brunch-config.js
+              ├── images       ├── docs
+              ├── index.html   ├── package.json
+              └── vendor.js    ├── public
+                               └── support_organizations.txt
 ```
 
 > ics-scheduler 專案 git branch 圖表
