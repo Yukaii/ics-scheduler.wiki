@@ -45,6 +45,6 @@ git branch --orphan orphan-branch-name
 
 ### 標記觸發 build
 
-`production` 顧名思義就是用來觸發上線的 branch。在 master branch 進行開發後，只要把 `production` 合併回去，就會觸發 TravisCI 上面的網站建置，完成後自動 commit 並推到 `gh-pages` branch 上。
+`production` 顧名思義就是用來觸發上線的 branch。在 master branch 進行開發後，只要把 production branch 合併回去，就會觸發 TravisCI 上面的網站建置，完成後自動 commit 並推到 gh-pages branch 上。
 
-`data-updates` 是用來自動跑爬蟲任務的。推上 GitHub 會自動觸發 TravisCI 的爬蟲任務，針對超過三天以上的舊資料包，執行爬蟲腳本進行更新。現有的爬蟲腳本都放在 `bin` 資料夾底下，若有新資料會重新打包 gzip，並 commit 至 `data` branch 後上傳。
+`data-updates` 是用來自動跑爬蟲任務的。推上 GitHub 會自動觸發 TravisCI 的爬蟲任務，針對超過三天以上的舊資料包，執行爬蟲腳本進行更新。現有的爬蟲腳本都放在 `bin` 資料夾底下，若有新資料會重新打包 gzip，並 commit 至 data branch 後上傳。
