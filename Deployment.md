@@ -12,7 +12,9 @@
 > * 跑 brunch build task
 > * 把 public 資料夾推到 gh-pages branch
 
-後續也有對 build script 做了修正，不過跟 PR 那時候差不多，最新版可以參見 [`.travis/deploy.sh`](../blob/master/.travis/deploy.sh)。附帶一題，在 TravisCI 上我們可以指定建置的 git branch 是哪條，比如說只有打上 `production` branch 的 commit 我們才讓 Travis 推到 `gh-pages` branch 上，那在 build script 就會這樣寫：
+後續也做了一點修正，不過跟 PR 當時差不多。最新版請參見 [`.travis/deploy.sh`](../blob/master/.travis/deploy.sh)。
+
+附帶一題，在 TravisCI 上我們可以指定建置的 git branch 是哪條。比如說，只有打上 `production` branch 的 commit，我們才讓 TravisCI 在建置完成後，推到 `gh-pages` branch。在 build script 這樣寫：
 
 ```bash
 SOURCE_BRANCH="production"
@@ -34,13 +36,15 @@ fi
 
 ## Crawler Auto Run with TravisCI
 
-既然 [`brunch`](https://github.com/brunch/brunch) 的 build task 都在 TravisCI 上面跑了，那爬蟲腳本當然也要免費利用一下，真是勤勉啊 😅 。
+既然 [`brunch`](https://github.com/brunch/brunch) 的 build task 都在 TravisCI 上面跑了，那爬蟲腳本當然也要免費利用一下，真是勤勉啊，腦袋在晃動啊 😅 
 
 可以參見 [`.travis/crawl_job.sh`](../blob/master/.travis/crawl_job.sh)，流程大概如下：
 
 1. clone 專案
 2. 跑 `bin` 底下的每一隻爬蟲
 3. 把產生的資料包（如 `ntust.json`）打包，傳到 `data` branch 上
+
+實作部分可以參考 [PR#14](https://github.com/Yukaii/ics-scheduler/pull/14)。
 
 比較特別的是我模仿 `gh-pages` 儲存 static html 的形式，開了條 [`data`](https://github.com/Yukaii/ics-scheduler/tree/data) branch，存放爬蟲抓下 JSON 檔壓縮後的 gzip，這樣即使不寫爬蟲，只要提供符合格式的檔案，就能直接讓本站支援產生該校的行事曆。至於為何會這樣設計？這說來話長啊 😅 。
 
