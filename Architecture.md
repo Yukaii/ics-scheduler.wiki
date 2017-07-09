@@ -31,7 +31,7 @@
 
 主要在 master 進行開發，這就沒啥好提了
 
-###資料儲存
+### 資料儲存
 
 `gh-pages` 是 GitHub 幫你 hosting 靜態網站的服務，詳情請閱讀 [GitHub Pages 網站](https://pages.github.com/)
 
