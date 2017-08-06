@@ -54,11 +54,11 @@ fi
 
 有幾種方式：
 
-1. 該 branch 有新的 commit 被提交。GitHub 的 Webhook 會觸發 TravisCI Build
-2. 到 TravisCI 網頁界面手動重跑 Build Task
+1. 到 TravisCI 設定每天重跑的 cron jobs
+2. 該 branch 有新的 commit 被提交。GitHub 的 Webhook 會觸發 TravisCI Build
 3. 戳 TravisCI 的 HTTP API 啟動 Build Task
 
-本專案當然是用第三種啦，以 `data-udpates` 這條 branch 為例，可以撰寫以下腳本：
+以第三種方法為例，如果要每天重跑 `data-udpates` 這條 branch，可以撰寫以下腳本：
 
 ```bash
 # data-updates-build.sh
